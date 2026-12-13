@@ -1,0 +1,626 @@
+/* McCOY Brutalist/Swiss Inspired Style
+   Designed to mimic minimalist brutalist aesthetic with modern electronics-focused typography
+   Preserves existing HTML structure, replaces styling via CSS
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Jost:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-border: #000000;
+  --cursor-size: 12px;
+  --cursor-follower-size: 70px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #000000;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+  transition: width 200ms ease, height 200ms ease, background-color 200ms ease, opacity 200ms ease;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 70px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #000000;
+  mix-blend-mode: difference;
+  transition: width 250ms ease, height 250ms ease, opacity 250ms ease;
+  user-select: none;
+}
+
+.custom-cursor-follower::before {
+  content: 'MENU';
+}
+
+body.cursor-hover .custom-cursor {
+  width: 6px;
+  height: 6px;
+  background-color: #ffffff;
+}
+
+body.cursor-hover .custom-cursor-follower {
+  width: 95px;
+  height: 95px;
+}
+
+/* Hide cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-follower {
+    display: none !important;
+  }
+}
+
+/* Header */
+header {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: none !important;
+  border-bottom: 2px solid #000000 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 50 !important;
+  padding: 0 !important;
+}
+
+header > div {
+  max-width: 100% !important;
+  padding: 0 2rem !important;
+}
+
+header .h-20 {
+  height: 90px !important;
+}
+
+/* Logo/Header branding */
+header button:first-of-type {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  transition: transform 80ms ease !important;
+}
+
+header button:first-of-type:hover,
+header button:first-of-type:focus-visible {
+  transform: scale(0.98) !important;
+}
+
+header button:first-of-type:active {
+  transform: scale(0.96) !important;
+}
+
+header button:first-of-type > div:first-child {
+  display: none !important;
+}
+
+header button:first-of-type > div:last-child {
+  line-height: 0.77 !important;
+}
+
+header button:first-of-type > div:last-child > div:first-child {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 2.25rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  color: #000000 !important;
+  line-height: 0.9 !important;
+}
+
+header button:first-of-type > div:last-child > div:last-child {
+  display: none !important;
+}
+
+/* Navigation */
+nav {
+  gap: 0 !important;
+}
+
+nav button {
+  background: transparent !important;
+  color: #000000 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 1.5rem !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  line-height: 90px !important;
+  height: 90px !important;
+  transition: background 80ms ease, color 80ms ease !important;
+  cursor: pointer !important;
+}
+
+nav button:hover,
+nav button:focus-visible {
+  background: #000000 !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+nav button:active {
+  background: #1a1a1a !important;
+}
+
+nav button[class*="bg-slate"] {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Header right side buttons */
+header .flex.items-center.gap-2 > button {
+  background: transparent !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+  padding: 0.5rem !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 80ms ease !important;
+}
+
+header .flex.items-center.gap-2 > button:hover,
+header .flex.items-center.gap-2 > button:focus-visible {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+header .flex.items-center.gap-2 > button:active {
+  transform: scale(0.95) !important;
+}
+
+header .flex.items-center.gap-2 > button svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Cart badge */
+header .flex.items-center.gap-2 > button span {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+  font-size: 9px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Main content */
+main {
+  padding-top: 90px !important;
+}
+
+/* Hero section on Home */
+.home-page,
+.editorial-canvas {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:first-of-type {
+  padding-top: 3rem !important;
+}
+
+.editorial-canvas section:first-of-type .absolute.inset-0.z-0 {
+  display: none !important;
+}
+
+.editorial-canvas section:first-of-type .relative.z-10 {
+  padding-top: 2rem !important;
+  padding-bottom: 4rem !important;
+}
+
+.editorial-canvas section:first-of-type .mb-8.flex.items-center.gap-4 {
+  display: none !important;
+}
+
+.editorial-canvas section:first-of-type h1 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: clamp(3rem, 12vw, 11rem) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.04em !important;
+  line-height: 0.88 !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:first-of-type h1 span {
+  color: #000000 !important;
+}
+
+.editorial-canvas section:first-of-type p[class*="text-[11px]"] {
+  display: none !important;
+}
+
+.editorial-canvas section:first-of-type p[class*="text-base"] {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  line-height: 1.8 !important;
+  max-width: 600px !important;
+  letter-spacing: -0.01em !important;
+}
+
+.editorial-canvas section:first-of-type .mt-10.flex {
+  gap: 1rem !important;
+}
+
+.editorial-canvas section:first-of-type button {
+  background: transparent !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+  border-radius: 0 !important;
+  padding: 0.9rem 2rem !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+  box-shadow: none !important;
+  transition: all 80ms ease !important;
+}
+
+.editorial-canvas section:first-of-type button:hover,
+.editorial-canvas section:first-of-type button:focus-visible {
+  background: #000000 !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+.editorial-canvas section:first-of-type button:active {
+  background: #1a1a1a !important;
+}
+
+/* Hide hero image on left on mobile/keep structure but style */
+.editorial-canvas section:first-of-type .lg\\:grid-cols-\\[1.1fr_0.9fr\\] {
+  grid-template-columns: 1fr !important;
+}
+
+/* Marquee section */
+.editorial-canvas section:nth-of-type(2) {
+  background: #ffffff !important;
+  border-top: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  padding: 3rem 0 !important;
+}
+
+.marquee-copy {
+  font-family: 'Inter', sans-serif !important;
+  font-size: clamp(2.5rem, 8vw, 6rem) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  line-height: 0.88 !important;
+  color: #000000 !important;
+}
+
+/* Feature cards grid */
+.editorial-canvas section:nth-of-type(2) .mx-auto.mt-12 {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 0 !important;
+  border-top: 2px solid #000000 !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button {
+  border: none !important;
+  border-right: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  padding: 2rem !important;
+  background: transparent !important;
+  text-align: left !important;
+  transition: background 80ms ease !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button:last-child {
+  border-right: none !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button:hover,
+.editorial-canvas section:nth-of-type(2) button:focus-visible {
+  background: #f5f5f5 !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button:active {
+  background: #e8e8e8 !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button h3 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1 !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button p {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.editorial-canvas section:nth-of-type(2) button span[class*="text-[10px]"] {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+/* Process section */
+.editorial-canvas section:nth-of-type(3) {
+  background: #ffffff !important;
+  padding: 4rem 0 !important;
+}
+
+.editorial-canvas section:nth-of-type(3) h2 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1 !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:nth-of-type(3) button {
+  background: transparent !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-weight: 900 !important;
+}
+
+.editorial-canvas section:nth-of-type(3) button:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+.editorial-canvas section:nth-of-type(3) .grid {
+  gap: 0 !important;
+  border-top: 2px solid #000000 !important;
+}
+
+.editorial-canvas section:nth-of-type(3) .grid > div {
+  border: none !important;
+  border-right: 2px solid #000000 !important;
+  padding: 2rem !important;
+}
+
+.editorial-canvas section:nth-of-type(3) .grid > div:last-child {
+  border-right: none !important;
+}
+
+.editorial-canvas section:nth-of-type(3) .grid > div p:first-child {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+.editorial-canvas section:nth-of-type(3) .grid > div p:last-child {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  color: #000000 !important;
+}
+
+/* Showroom section */
+.editorial-canvas section:nth-of-type(4) {
+  padding: 4rem 0 !important;
+}
+
+.editorial-canvas section:nth-of-type(4) h2 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1 !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:nth-of-type(4) .grid {
+  gap: 2rem !important;
+}
+
+.editorial-canvas section:nth-of-type(4) .editorial-card {
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+}
+
+.editorial-canvas section:nth-of-type(4) button {
+  background: transparent !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-weight: 900 !important;
+}
+
+.editorial-canvas section:nth-of-type(4) button:first-of-type {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+.editorial-canvas section:nth-of-type(4) button:first-of-type:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:nth-of-type(4) button:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* CTA section */
+.editorial-canvas section:last-of-type {
+  padding-bottom: 5rem !important;
+}
+
+.editorial-canvas section:last-of-type .editorial-card {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  padding: 3rem 2rem !important;
+}
+
+.editorial-canvas section:last-of-type h2 {
+  font-family: 'Inter', sans-serif !important;
+  font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1 !important;
+  color: #000000 !important;
+}
+
+.editorial-canvas section:last-of-type button {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-weight: 900 !important;
+}
+
+.editorial-canvas section:last-of-type button:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Footer */
+footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-top: none !important;
+}
+
+footer * {
+  color: #ffffff !important;
+}
+
+footer button {
+  color: #ffffff !important;
+}
+
+footer a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+footer a:hover {
+  text-decoration: underline !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  header > div {
+    padding: 0 1rem !important;
+  }
+  
+  header .h-20 {
+    height: 70px !important;
+  }
+  
+  header button:first-of-type > div:last-child > div:first-child {
+    font-size: 1.75rem !important;
+  }
+  
+  nav {
+    display: none !important;
+  }
+  
+  .editorial-canvas section:nth-of-type(2) .mx-auto.mt-12 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .editorial-canvas section:nth-of-type(2) button {
+    border-right: none !important;
+    border-top: 2px solid #000000 !important;
+  }
+  
+  .editorial-canvas section:nth-of-type(2) button:first-child {
+    border-top: none !important;
+  }
+  
+  .editorial-canvas section:nth-of-type(3) .grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .editorial-canvas section:nth-of-type(3) .grid > div {
+    border-right: none !important;
+    border-top: 2px solid #000000 !important;
+  }
+  
+  .editorial-canvas section:nth-of-type(3) .grid > div:first-child {
+    border-top: none !important;
+  }
+}
+
+/* Ensure no dark mode overrides */
+.dark {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.dark * {
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
